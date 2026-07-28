@@ -1,0 +1,97 @@
+# GA4 Customer Analytics Ecosystem
+
+## Project Overview
+End-to-end Customer Analytics project built using **Google Analytics 4** public dataset, **BigQuery**, **BigQuery ML (BQML)**, and **Power BI**.
+
+The goal of this project is to solve real marketing problems related to:
+- User Acquisition
+- Funnel Analysis
+- Churn Prediction
+- Customer Segmentation
+- Actionable Marketing Recommendations
+
+## Tools Used
+- Google BigQuery
+- BigQuery ML (Logistic Regression + K-Means)
+- Power BI
+- SQL
+
+## Project Structure
+bqml-project/
+│
+├── sql-queries/
+│   ├── 01_create_user_base.sql
+│   ├── 02_user_acquisition.sql
+│   ├── 03_funnel_analysis.sql
+│   ├── 04_stickiness_dau_mau.sql
+│   ├── 05_user_features_churn.sql
+│   ├── 06_train_churn_model.sql
+│   ├── 07_evaluate_churn_model.sql
+│   ├── 11_high_risk_users.sql
+│   ├── 12_kmeans_clustering.sql
+│   ├── 14_assign_clusters.sql
+│   └── 16_final_segments.sql
+│
+├── screenshots/
+│   ├── page1_executive_summary.png
+│   └── page2_churn_segments.png
+│
+└── README.md
+text## Key Business Questions Solved
+
+### 1. User Acquisition
+Which traffic sources bring the highest-value users?
+
+### 2. Funnel Analysis
+Where do users drop off the most in the purchase journey?
+
+### 3. Stickiness
+What is the DAU/MAU ratio and how does it relate to purchases?
+
+### 4. Churn Prediction
+Which users are most likely to churn in the near future?
+
+### 5. Customer Segmentation
+How can we group high-risk users for targeted marketing campaigns?
+
+## Machine Learning Models
+
+### Churn Prediction Model
+- Algorithm: Logistic Regression / Boosted Tree Classifier (BQML)
+- Target: Churn (binary)
+- Key Features: Recency, Frequency, Monetary, Engagement metrics
+
+### K-Means Clustering
+- Used on high-risk users
+- Created 3 behavioral segments with clear marketing actions
+
+## Clusters & Marketing Actions
+
+| Cluster Name                  | Description                          | Recommended Action                                      |
+|-------------------------------|--------------------------------------|---------------------------------------------------------|
+| Window Shoppers at Risk       | High browsing, low/no purchases      | Cart abandonment email + 10% discount                   |
+| Browsers with Some Interest   | Moderate engagement                  | Retargeting ads with personalized recommendations       |
+| Past Buyers at Risk           | Previous purchasers who stopped      | VIP loyalty program invite via Google Ads               |
+
+## Power BI Dashboard
+- **Page 1**: Executive Summary (KPIs, Traffic Sources, Device Distribution, Cluster Insights)
+- **Page 2**: Churn Risk & Strategic Segments (Detailed user list + recommended actions)
+
+## Key Insights
+- Majority of high-risk users belong to the "Window Shoppers" segment.
+- Google and Direct traffic are the top acquisition sources.
+- Mobile users form a large portion of the audience.
+- Targeted re-engagement campaigns can help reduce churn and increase LTV.
+
+## Limitations
+- The public GA4 sample dataset contains many one-time visitors, which makes churn modeling challenging.
+- Some fields are obfuscated.
+
+## How to Run
+1. Open the SQL files in BigQuery and run them in order.
+2. Connect Power BI to the final tables.
+3. Open the dashboard.
+
+## Author
+[Rajvardhan Sandesh Thorat]
+Marketing Analyst Portfolio Project
